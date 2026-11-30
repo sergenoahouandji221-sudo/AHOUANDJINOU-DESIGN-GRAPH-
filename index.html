@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AHOUANDJINOU DIGITAL SERVICES</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+header {
+    background: #123b69;
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    font-size: 20px;
+}
+
+nav {
+    background: #09294c;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background: #2878c8;
+    border-radius: 5px;
+}
+
+section {
+    background: white;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+h2 {
+    color: #123b69;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.carte {
+    background: #edf4fc;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.carte h3 {
+    color: #123b69;
+    font-size: 16px;
+}
+
+.media-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f4f7fb;
+    border-radius: 10px;
+}
+
+input[type="file"] {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background: white;
+}
+
+.preview img,
+.preview video {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.preview audio {
+    width: 100%;
+    margin-top: 10px;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #0b477e;
+}
+
+.contact {
+    text-align: center;
+}
+
+footer {
+    background: #09294c;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        display: block;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        margin: 10px;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AHOUANDJINOU DIGITAL SERVICES</h1>
+    <p>Le numérique au service de votre réussite</p>
+</header>
+
+<nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#services">Services</a>
+    <a href="#medias">Mes médias</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="accueil">
+    <h2>Bienvenue chez nous</h2>
+    <p>
+        Bienvenue sur AHOUANDJINOU DIGITAL SERVICES.
+        Nous vous accompagnons dans la création de sites web,
+        le montage vidéo et la réalisation de contenus numériques.
+    </p>
+</section>
+
+<section id="apropos">
+    <h2>À propos de nous</h2>
+    <p>
+        AHOUANDJINOU DIGITAL SERVICES est une initiative
+        dédiée aux solutions numériques, à la créativité
+        et à l'innovation.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Nos services</h2>
+
+    <div class="services">
+        <div class="carte">
+            <h3>🌐 Création de sites web</h3>
+            <p>Des sites modernes et professionnels.</p>
+        </div>
+
+        <div class="carte">
+            <h3>🎬 Montage vidéo</h3>
+            <p>Des vidéos publicitaires et personnelles.</p>
+        </div>
+
+        <div class="carte">
+            <h3>🤖 Vidéo avec IA</h3>
+            <p>Création de contenus avec l'intelligence artificielle.</p>
+        </div>
+
+        <div class="carte">
+            <h3>📱 Communication digitale</h3>
+            <p>Visuels, affiches et contenus numériques.</p>
+        </div>
+    </div>
+</section>
+
+<section id="medias">
+    <h2>Mes photos, vidéos et audios</h2>
+
+    <div class="media-box">
+        <h3>sika1</h3>
+        <input type="file" accept="image/*"
+        onchange="afficherMedia(this, 'photoPreview', 'image')">
+
+        <div class="preview" id="photoPreview"></div>
+    </div>
+
+    <div class="media-box">
+        <h3>sika2</h3>
+        <input type="file" accept="video/*"
+        onchange="afficherMedia(this, 'videoPreview', 'video')">
+
+        <div class="preview" id="videoPreview"></div>
+    </div>
+
+    <div class="media-box">
+        <h3>sika3</h3>
+        <input type="file" accept="audio/*"
+        onchange="afficherMedia(this, 'audioPreview', 'audio')">
+
+        <div class="preview" id="audioPreview"></div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contactez-nous</h2>
+    <p>AHOUANDJINOU DIGITAL SERVICES</p>
+    <p>Créativité - Innovation - Professionnalisme</p>
+    <p>📍 Bénin</p>
+</section>
+
+<footer>
+    <p>© 2026 AHOUANDJINOU DIGITAL SERVICES</p>
+    <p>Tous droits réservés.</p>
+</footer>
+
+<script>
+function afficherMedia(input, zone, type) {
+    const fichier = input.files[0];
+    const destination = document.getElementById(zone);
+
+    destination.innerHTML = "";
+
+    if (!fichier) return;
+
+    const url = URL.createObjectURL(fichier);
+    let element;
+
+    if (type === "image") {
+        element = document.createElement("img");
+        element.alt = "Photo sélectionnée";
+    }
+
+    if (type === "video") {
+        element = document.createElement("video");
+        element.controls = true;
+        element.playsInline = true;
+    }
+
+    if (type === "audio") {
+        element = document.createElement("audio");
+        element.controls = true;
+    }
+
+    element.src = url;
+    destination.appendChild(element);
+}
+</script>
+
+</body>
+</html>
